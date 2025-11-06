@@ -1,0 +1,15 @@
+{
+  "name": "bmi-calculator",
+  "version": "1.0.0",
+  "description": "My Simple BMI Calculator",
+  "license": "ISC",
+  "author": "Sonia Yadav",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

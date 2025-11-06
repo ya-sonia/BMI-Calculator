@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; }
+    label { display: block; margin-top: 10px; }
+    button { margin-top: 15px; padding: 5px 10px; }
+    .result { margin-top: 15px; padding: 10px; background-color: #f4f4f4; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>BMI Calculator</h1>
+  <form id="bmiForm">
+    <label>Weight (kg): <input type="number" id="weight" required /></label>
+    <label>Height (cm): <input type="number" id="height" required /></label>
+    <button type="submit">Calculate</button>
+  </form>
+
+  <div class="result" id="result" style="display:none;"></div>
+
+  <script>
+    const form = document.getElementById("bmiForm");
+    const resultBox = document.getElementById("result");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const weight = document.getElementById("weight").value;
+      const height = document.getElementById("height").value;
+
+      const res = await fetch("/api/bmi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ weight, height }),
+      });
+
+      const data = await res.json();
+      resultBox.style.display = "block";
+      if (data.error) {
+        resultBox.textContent = "❌ " + data.error;
+      } else {
+        resultBox.textContent = `BMI: ${data.bmi} (${data.category})`;
+      }
+    });
+  </script>
+</body>
+</html>
